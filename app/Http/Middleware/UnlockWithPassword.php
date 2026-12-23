@@ -8,13 +8,9 @@
 
 namespace App\Http\Middleware;
 
-use App\Actions\AccessCode\VerifyLinkToken;
 use App\Actions\Album\Unlock;
-use App\Constants\AlbumAccessCodeConstants as AACC;
 use App\Enum\SmartAlbumType;
 use App\Factories\AlbumFactory;
-use App\Models\AlbumAccessCode;
-use App\Policies\AlbumPolicy;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
@@ -35,8 +31,6 @@ readonly class UnlockWithPassword
 	public function __construct(
 		private AlbumFactory $album_factory,
 		private Unlock $unlock,
-		private VerifyLinkToken $verify_link_token,
-		private AlbumPolicy $album_policy,
 	) {
 	}
 
@@ -59,13 +53,6 @@ readonly class UnlockWithPassword
 			return $next($request);
 		}
 
-		// Feature 136: a per-person link opens its album without typing anything.
-		if ($request->filled('code')) {
-			$this->unlockWithLink($request, $album_id);
-
-			return $next($request);
-		}
-
 		if (!$request->filled('password')) {
 			return $next($request);
 		}
@@ -81,14 +68,6 @@ readonly class UnlockWithPassword
 		} catch (\Exception) {
 			// fail silently, and do not count the attempt:
 			// a limiter entry per unknown album id would let anyone fill the cache.
-			return $next($request);
-		}
-
-		// Feature 136: a PIN must never travel in a URL parameter, it would end
-		// up in access logs and browser history.
-		if (AlbumAccessCode::query()->where(AACC::ALBUM_ID, '=', $album->id)->exists()) {
-			Log::warning('Refusing to unlock an access-code protected album through a URL parameter.', ['album_id' => $album_id]);
-
 			return $next($request);
 		}
 
@@ -110,29 +89,5 @@ readonly class UnlockWithPassword
 		}
 
 		return $next($request);
-	}
-
-	/**
-	 * Unlocks the album from a `?code=` link token (Feature 136).
-	 *
-	 * The token is long and random, so no attempt counter is needed. As with the
-	 * password path, every failure is silent: the visitor simply lands on the
-	 * locked album.
-	 */
-	private function unlockWithLink(Request $request, string $album_id): void
-	{
-		try {
-			$album = $this->album_factory->findBaseAlbumOrFail($album_id);
-		} catch (\Exception) {
-			return;
-		}
-
-		try {
-			$code = $this->verify_link_token->do($album, strval($request->query('code')));
-			$this->album_policy->unlock($album, $code->id);
-			$code->recordUse();
-		} catch (\Exception) {
-			// fail silently
-		}
 	}
 }
