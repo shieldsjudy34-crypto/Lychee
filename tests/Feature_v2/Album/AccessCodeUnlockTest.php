@@ -211,4 +211,34 @@ class AccessCodeUnlockTest extends BaseApiWithDataTest
 			'password' => $created[0]['pin'],
 		]));
 	}
+
+	public function testLinkOpensTheAlbumWithoutAPin(): void
+	{
+		$created = resolve(GenerateCodes::class)->do($this->pin_album->id, 1, 6, ['Alice'], null, true);
+
+		$this->get('/gallery/' . $this->pin_album->id . '?code=' . $created[0]['link_token']);
+
+		$this->assertOk($this->getJsonWithData('Album::head', ['album_id' => $this->pin_album->id]));
+	}
+
+	public function testRevokedLinkStopsOpeningTheAlbum(): void
+	{
+		$created = resolve(GenerateCodes::class)->do($this->pin_album->id, 1, 6, ['Alice'], null, true);
+		$code = $created[0]['code'];
+		$code->revoked_at = Carbon::now();
+		$code->save();
+
+		$this->get('/gallery/' . $this->pin_album->id . '?code=' . $created[0]['link_token']);
+
+		$this->assertUnauthorized($this->getJsonWithData('Album::head', ['album_id' => $this->pin_album->id]));
+	}
+
+	public function testUnknownLinkTokenDoesNotOpenTheAlbum(): void
+	{
+		$this->makeCodes(1);
+
+		$this->get('/gallery/' . $this->pin_album->id . '?code=not-a-real-token');
+
+		$this->assertUnauthorized($this->getJsonWithData('Album::head', ['album_id' => $this->pin_album->id]));
+	}
 }

@@ -22,6 +22,7 @@ class AlbumAccessCodeConstants
 	// Attributes name
 	public const CODE_LOOKUP = 'code_lookup';
 	public const CODE_HASH = 'code_hash';
+	public const LINK_TOKEN_LOOKUP = 'link_token_lookup';
 	public const LABEL = 'label';
 	public const EXPIRES_AT = 'expires_at';
 	public const REVOKED_AT = 'revoked_at';

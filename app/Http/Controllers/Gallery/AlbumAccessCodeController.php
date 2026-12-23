@@ -28,8 +28,9 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /**
  * Manages the per-person access codes of an album (Feature 136).
  *
- * The plaintext PIN leaves the application exactly once, in the response of
- * `create` and `import`. Nothing else ever returns it.
+ * The plaintext PIN (and the link token, when asked for) leaves the application
+ * exactly once, in the response of `create` and `import`. Nothing else ever
+ * returns it.
  */
 class AlbumAccessCodeController extends Controller
 {
@@ -58,6 +59,7 @@ class AlbumAccessCodeController extends Controller
 			digits: $request->digits,
 			labels: $request->labels,
 			expires_at: $request->expires_at,
+			with_links: $request->with_links,
 		);
 
 		return ['codes' => $this->toCreated($created)];
@@ -139,6 +141,7 @@ class AlbumAccessCodeController extends Controller
 			digits: $request->digits,
 			labels: $labels,
 			expires_at: $request->expires_at,
+			with_links: $request->with_links,
 		);
 
 		return ['codes' => $this->toCreated($created)];
@@ -156,7 +159,7 @@ class AlbumAccessCodeController extends Controller
 	}
 
 	/**
-	 * @param array<int,array{code:AlbumAccessCode,pin:string}> $created
+	 * @param array<int,array{code:AlbumAccessCode,pin:string,link_token:?string}> $created
 	 *
 	 * @return array<int,array<string,mixed>>
 	 */
@@ -167,6 +170,7 @@ class AlbumAccessCodeController extends Controller
 				AACC::ID => $entry['code']->id,
 				AACC::LABEL => $entry['code']->label,
 				'pin' => $entry['pin'],
+				'link_token' => $entry['link_token'],
 			],
 			$created
 		);

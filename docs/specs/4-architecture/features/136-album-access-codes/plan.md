@@ -210,8 +210,8 @@ _Not yet run._ Run [analysis-gate-checklist.md](../../../5-operations/analysis-g
 
 ## Follow-ups / Backlog
 
-- **Link tokens (`?code=<long token>`)** — explicitly out of scope in this increment (R8, N1); a later increment/spec would add a separate token table or column with long random tokens, its own exchange endpoint, and no reuse of the PIN column.
-- **Admin UI panel** — mock-up UI-136-02 (album edit drawer or admin page: generate, list metadata, revoke, delete, export/import, one-time PIN dialog). Not in this increment (R9).
+- **Link tokens (`?code=<long token>`)** — implemented on 2026-12-22: `album_access_codes.link_token_lookup`, `VerifyLinkToken`, the `?code=` branch of `UnlockWithPassword`, `--links` on the CLI and `with_links` on the API.
+- **Admin UI panel** — implemented on 2026-12-22 for the v7 front end (`resources/js/v7/components/forms/album/AccessCodes.vue`, mounted in the album visibility card, QR through the existing `QrCodeLink`). The v8 tree has no panel yet.
 - **Sub-album semantics** — Q-136-01; whichever option is chosen may extend FR-136-07/08 or add an album-tree check.
 - **`APP_KEY` rotation** — document that rotating `APP_KEY` invalidates all existing PINs (NFR-136-07, D15); a future improvement could key `code_lookup` with a dedicated config value so sessions/cookies and code lookups rotate independently.
 - **Tracking granularity** — Q-136-04; if Option B/C is chosen, revisit NFR-136-02 (revalidation read-only).

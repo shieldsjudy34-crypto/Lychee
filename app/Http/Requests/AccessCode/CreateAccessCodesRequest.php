@@ -24,6 +24,8 @@ class CreateAccessCodesRequest extends BaseAccessCodeRequest
 
 	public ?Carbon $expires_at = null;
 
+	public bool $with_links = false;
+
 	/**
 	 * {@inheritDoc}
 	 */
@@ -35,6 +37,7 @@ class CreateAccessCodesRequest extends BaseAccessCodeRequest
 			'labels' => ['sometimes', 'array', 'max:' . GenerateCodes::MAX_CODES],
 			'labels.*' => ['string', 'max:255'],
 			'expires_at' => ['sometimes', 'nullable', 'date'],
+			'with_links' => ['sometimes', 'boolean'],
 		]);
 	}
 
@@ -55,5 +58,7 @@ class CreateAccessCodesRequest extends BaseAccessCodeRequest
 
 		$expires_at = $values['expires_at'] ?? null;
 		$this->expires_at = $expires_at === null || $expires_at === '' ? null : Carbon::parse(strval($expires_at));
+
+		$this->with_links = self::toBoolean($values['with_links'] ?? false);
 	}
 }

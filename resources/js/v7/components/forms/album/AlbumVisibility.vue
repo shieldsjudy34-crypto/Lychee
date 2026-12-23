@@ -129,6 +129,10 @@
 					</div>
 				</form>
 			</template>
+			<template v-if="albumStore.config?.is_base_album && is_public">
+				<hr class="block mt-8 mb-8 w-full border-t border-solid border-surface-600" />
+				<AccessCodes />
+			</template>
 		</template>
 	</Card>
 </template>
@@ -148,6 +152,7 @@ import { storeToRefs } from "pinia";
 import SETag from "@/v7/components/icons/SETag.vue";
 import { useAlbumStore } from "@/stores/AlbumState";
 import { protectionPasswordPayload } from "@/utils/albumPassword";
+import AccessCodes from "@/v7/components/forms/album/AccessCodes.vue";
 
 // The public upload grant needs the owner's own upload right (Feature 118, FR-118-07).
 const { lockUpload } = useHeldGrants();

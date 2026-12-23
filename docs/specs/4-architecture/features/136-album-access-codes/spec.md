@@ -26,8 +26,8 @@ Decisions already settled by the owner (2026-12-22) are recorded as R1 … R12 a
 - R5: a PIN is never stored in plaintext. The plaintext PIN is revealed exactly once, at creation (CLI output, API response, CSV). Later exports contain metadata only.
 - R6: revocation and expiry take effect on EVERY request, not only at unlock time.
 - R7: a PIN never unlocks any other album (no propagation), even with `enable_propagate_unlock_option` enabled.
-- R8: link tokens (`?code=<long token>`) are explicitly out of scope for this increment and recorded as a follow-up.
-- R9: the admin surface is backend only in this increment (Artisan + REST); no UI panel is built.
+- R8: a per-person link (`?code=<long token>`) opens the album without typing a PIN. The token is long and random, handed out once, and only its keyed lookup is stored. The legacy `?password=` path never accepts a PIN.
+- R9: the admin surface is Artisan + REST, plus an "Access PINs" panel in the v7 album visibility card (create, list, revoke, delete, export, import, one-time PIN and link reveal with QR).
 - R10: an album with codes must be public and carry a password on its public permission (any value), because Lychee's `isPubliclyOpen()` and the front-end unlock dialog key off that password. The generator sets a random unusable dummy password when an album gets its first codes.
 - R11: if an album has any access codes, the legacy shared password is NOT accepted for it.
 - R12: failed unlock attempts are locked out per IP + album on top of the existing route throttle (`throttle:10,1`).
@@ -42,8 +42,7 @@ Decisions already settled by the owner (2026-12-22) are recorded as R1 … R12 a
 
 ## Non-Goals
 
-- N1: link tokens (`?code=<long token>`) — R8, follow-up.
-- N2: an admin UI panel, v7 or v8 front-end changes, or changes to the existing unlock dialog — R9, FR-136-20.
+- N1: an access-code panel in the v8 front end — the v7 panel is the shipped admin UI (R9); v8 is opt-in (`V8_ENABLED`) and has none yet.
 - N3: any change to the legacy album password mechanism for albums without codes (password strength, hashing, UI).
 - N4: codes on smart, tag, person, root or Unsorted albums (no public permission exists there) — FR-136-21.
 - N5: per-code permissions (download, upload, full photo access are still the public permission's grants; the PIN only gates access).

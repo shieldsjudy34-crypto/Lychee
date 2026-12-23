@@ -15,12 +15,13 @@ use App\Exceptions\Internal\LycheeLogicException;
 use App\Models\AlbumAccessCode;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 /**
  * Creates unique access codes for one album (Feature 136).
  *
- * The plaintext PIN is returned to the caller exactly once; only its keyed
- * lookup and its bcrypt hash are stored.
+ * The plaintext PIN (and, when asked for, the link token) is returned to the
+ * caller exactly once; only the keyed lookups and the bcrypt hash are stored.
  */
 class GenerateCodes
 {
@@ -32,10 +33,13 @@ class GenerateCodes
 	/** Above this many codes a 4-digit space (10^4) would be nearly full. */
 	public const MAX_CODES_FOR_FOUR_DIGITS = 500;
 
+	/** Length of the per-person link token: long enough to be unguessable. */
+	public const LINK_TOKEN_LENGTH = 40;
+
 	/**
 	 * @param string[] $labels one label per code, in order; missing entries become `null`
 	 *
-	 * @return array<int,array{code:AlbumAccessCode,pin:string}>
+	 * @return array<int,array{code:AlbumAccessCode,pin:string,link_token:?string}>
 	 *
 	 * @throws LycheeLogicException
 	 */
@@ -45,6 +49,7 @@ class GenerateCodes
 		int $digits = self::DEFAULT_DIGITS,
 		array $labels = [],
 		?Carbon $expires_at = null,
+		bool $with_links = false,
 	): array {
 		$this->assertArguments($count, $digits);
 
@@ -78,16 +83,19 @@ class GenerateCodes
 		$index = 0;
 
 		foreach ($pins as $lookup => $pin) {
+			$link_token = $with_links ? Str::random(self::LINK_TOKEN_LENGTH) : null;
+
 			$code = AlbumAccessCode::create([
 				AACC::ALBUM_ID => $album_id,
 				AACC::CODE_LOOKUP => $lookup,
 				AACC::CODE_HASH => Hash::make($pin),
+				AACC::LINK_TOKEN_LOOKUP => $link_token === null ? null : VerifyLinkToken::lookup($album_id, $link_token),
 				AACC::LABEL => $labels[$index] ?? null,
 				AACC::EXPIRES_AT => $expires_at,
 				AACC::USE_COUNT => 0,
 			]);
 			$index++;
-			$created[] = ['code' => $code, 'pin' => $pin];
+			$created[] = ['code' => $code, 'pin' => $pin, 'link_token' => $link_token];
 		}
 
 		return $created;

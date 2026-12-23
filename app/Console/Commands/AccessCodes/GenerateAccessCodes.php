@@ -25,7 +25,8 @@ class GenerateAccessCodes extends Command
 		'{--digits=6 : length of each PIN} ' .
 		'{--labels= : comma separated labels, one per code} ' .
 		'{--expires= : optional expiry date, e.g. 2027-01-31} ' .
-		'{--csv= : write "label,pin" to this file instead of printing it}';
+		'{--links : also create a per-person link that opens the album without a PIN} ' .
+		'{--csv= : write the result to this file instead of printing it}';
 
 	protected $description = 'Create per-person access codes for an album. The PINs are shown once and cannot be recovered.';
 
@@ -57,6 +58,7 @@ class GenerateAccessCodes extends Command
 			: intval($count_option);
 
 		$digits = intval($this->option('digits'));
+		$with_links = $this->option('links') === true;
 
 		$expires_option = $this->option('expires');
 		try {
@@ -69,17 +71,28 @@ class GenerateAccessCodes extends Command
 
 		try {
 			$lock_album->do($album);
-			$created = $generate->do($album->id, $count, $digits, $labels, $expires_at);
+			$created = $generate->do($album->id, $count, $digits, $labels, $expires_at, $with_links);
 		} catch (LycheeLogicException $e) {
 			$this->error($e->getMessage());
 
 			return 1;
 		}
 
-		$rows = array_map(
-			fn (array $entry): array => [strval($entry['code']->label ?? ''), $entry['pin']],
-			$created
-		);
+		$header = ['label', 'pin'];
+		if ($with_links) {
+			$header[] = 'link';
+		}
+
+		$rows = array_map(function (array $entry) use ($album_id, $with_links): array {
+			$row = [strval($entry['code']->label ?? ''), $entry['pin']];
+			if ($with_links) {
+				$row[] = $entry['link_token'] === null
+					? ''
+					: rtrim(strval(config('app.url')), '/') . '/gallery/' . $album_id . '?code=' . $entry['link_token'];
+			}
+
+			return $row;
+		}, $created);
 
 		$csv_option = $this->option('csv');
 		if (is_string($csv_option) && $csv_option !== '') {
@@ -90,7 +103,7 @@ class GenerateAccessCodes extends Command
 				return 1;
 			}
 
-			fputcsv($handle, ['label', 'pin']);
+			fputcsv($handle, $header);
 			foreach ($rows as $row) {
 				fputcsv($handle, $row);
 			}
@@ -98,10 +111,10 @@ class GenerateAccessCodes extends Command
 
 			$this->line('Wrote ' . count($rows) . ' access code(s) to ' . $csv_option . '.');
 		} else {
-			$this->table(['label', 'pin'], $rows);
+			$this->table($header, $rows);
 		}
 
-		$this->warn('These PINs are shown only now and cannot be recovered: store them safely.');
+		$this->warn('These PINs and links are shown only now and cannot be recovered: store them safely.');
 
 		return 0;
 	}
