@@ -263,11 +263,11 @@ return [
         'merged' => 'Album(ok) egyesítve ezzel: %s!',
     ],
     'unlock' => [
-        'password_required' => 'Ez az album jelszóval védett. Az album fényképeinek megtekintéséhez adja meg alább a jelszót:',
-        'password_required_named' => 'A(z) „:title” album jelszóval védett. Az album fényképeinek megtekintéséhez adja meg alább a jelszót:',
-        'password' => 'Jelszó',
+        'password_required' => 'Ez az album PIN-kóddal védett. Az album fényképeinek megtekintéséhez adja meg alább a PIN-kódot:',
+        'password_required_named' => 'A(z) „:title” album PIN-kóddal védett. Az album fényképeinek megtekintéséhez adja meg alább a PIN-kódot:',
+        'password' => 'PIN-kód',
         'unlock' => 'Feloldás',
-        'invalid_password' => 'Helytelen jelszó ehhez az albumhoz. Kérjük, próbálja újra.',
+        'invalid_password' => 'Helytelen PIN-kód ehhez az albumhoz. Kérjük, próbálja újra.',
     ],
     'gallery_unlock' => [
         'password_required' => 'Ez a galéria jelszóval védett.',

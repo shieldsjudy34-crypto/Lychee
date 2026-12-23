@@ -263,11 +263,11 @@ return [
         'merged' => 'Đã gộp album vào %s!',
     ],
     'unlock' => [
-        'password_required' => 'Album này được bảo vệ bằng mật khẩu. Nhập mật khẩu bên dưới để xem ảnh trong album:',
-        'password_required_named' => 'Album “:title” được bảo vệ bằng mật khẩu. Nhập mật khẩu bên dưới để xem ảnh trong album:',
-        'password' => 'Mật khẩu',
+        'password_required' => 'Album này được bảo vệ bằng mã PIN. Nhập mã PIN bên dưới để xem ảnh trong album:',
+        'password_required_named' => 'Album “:title” được bảo vệ bằng mã PIN. Nhập mã PIN bên dưới để xem ảnh trong album:',
+        'password' => 'Mã PIN',
         'unlock' => 'Mở khóa',
-        'invalid_password' => 'Mật khẩu album không đúng. Vui lòng thử lại.',
+        'invalid_password' => 'Mã PIN của album không đúng. Vui lòng thử lại.',
     ],
     'gallery_unlock' => [
         'password_required' => 'Thư viện này được bảo vệ bằng mật khẩu.',

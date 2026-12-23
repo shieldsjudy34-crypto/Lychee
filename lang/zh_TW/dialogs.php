@@ -264,11 +264,11 @@ return [
         'merged' => '相簿合併至 %s!',
     ],
     'unlock' => [
-        'password_required' => '此相簿被密碼保護。請在下方輸入密碼來瀏覽此相簿中的相片：',
-        'password_required_named' => '相簿「:title」受密碼保護。請在下方輸入密碼以檢視此相簿中的照片：',
-        'password' => '密碼',
+        'password_required' => '此相簿受 PIN 碼保護。請在下方輸入 PIN 碼來瀏覽此相簿中的相片：',
+        'password_required_named' => '相簿「:title」受 PIN 碼保護。請在下方輸入 PIN 碼以檢視此相簿中的照片：',
+        'password' => 'PIN 碼',
         'unlock' => '解鎖',
-        'invalid_password' => '此相簿的密碼不正確，請再試一次。',
+        'invalid_password' => '此相簿的 PIN 碼不正確，請再試一次。',
     ],
     'gallery_unlock' => [
         'password_required' => '此相簿集受密碼保護。',

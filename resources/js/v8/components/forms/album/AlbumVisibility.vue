@@ -113,6 +113,10 @@
 				/>
 			</template>
 		</form>
+		<template v-if="albumStore.config?.is_base_album && is_public">
+			<hr class="block mt-8 mb-8 w-full border-t border-solid border-default" />
+			<AccessCodes />
+		</template>
 	</Fieldset>
 </template>
 <script setup lang="ts">
@@ -130,6 +134,7 @@ import { useAlbumStore } from "@/stores/AlbumState";
 import { useAlbumListStore } from "@/stores/AlbumListState";
 import { useHeldGrants } from "@/composables/useHeldGrants";
 import { protectionPasswordPayload } from "@/utils/albumPassword";
+import AccessCodes from "@/v8/components/forms/album/AccessCodes.vue";
 
 defineProps<{
 	legendIcon: string;

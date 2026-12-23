@@ -263,11 +263,11 @@ return [
         'merged' => 'Album(y) zlúčené do %s!',
     ],
     'unlock' => [
-        'password_required' => 'Tento album je chránený heslom. Ak chcete zobraziť jeho fotografie, zadajte nižšie heslo:',
-        'password_required_named' => 'Album „:title“ je chránený heslom. Ak chcete zobraziť jeho fotografie, zadajte nižšie heslo:',
-        'password' => 'Heslo',
+        'password_required' => 'Tento album je chránený PIN kódom. Ak chcete zobraziť jeho fotografie, zadajte nižšie PIN kód:',
+        'password_required_named' => 'Album „:title“ je chránený PIN kódom. Ak chcete zobraziť jeho fotografie, zadajte nižšie PIN kód:',
+        'password' => 'PIN kód',
         'unlock' => 'Odomknúť',
-        'invalid_password' => 'Nesprávne heslo pre tento album. Skúste to znova.',
+        'invalid_password' => 'Nesprávny PIN kód pre tento album. Skúste to znova.',
     ],
     'gallery_unlock' => [
         'password_required' => 'Táto galéria je chránená heslom.',

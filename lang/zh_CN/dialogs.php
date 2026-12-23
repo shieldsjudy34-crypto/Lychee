@@ -264,11 +264,11 @@ return [
         'merged' => '相册已合并到 %s！',
     ],
     'unlock' => [
-        'password_required' => '此相册受密码保护。请在下方输入密码以查看相册中的照片：',
-        'password_required_named' => '相册“:title”受密码保护。请在下方输入密码以查看此相册中的照片：',
-        'password' => '密码',
+        'password_required' => '此相册受 PIN 码保护。请在下方输入 PIN 码以查看相册中的照片：',
+        'password_required_named' => '相册“:title”受 PIN 码保护。请在下方输入 PIN 码以查看此相册中的照片：',
+        'password' => 'PIN 码',
         'unlock' => '解锁',
-        'invalid_password' => '此相册的密码不正确。请重试。',
+        'invalid_password' => '此相册的 PIN 码不正确。请重试。',
     ],
     'gallery_unlock' => [
         'password_required' => '此图库受密码保护。',

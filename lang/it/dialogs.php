@@ -263,11 +263,11 @@ return [
         'merged' => 'Album uniti in %s!',
     ],
     'unlock' => [
-        'password_required' => 'Questo album è protetto da password. Inserisci la password qui sotto per vedere le foto di questo album:',
-        'password_required_named' => 'L\'album “:title” è protetto da password. Inserisci la password qui sotto per vedere le foto di questo album:',
-        'password' => 'Password',
+        'password_required' => 'Questo album è protetto da un PIN. Inserisci il PIN qui sotto per vedere le foto di questo album:',
+        'password_required_named' => 'L\'album “:title” è protetto da un PIN. Inserisci il PIN qui sotto per vedere le foto di questo album:',
+        'password' => 'PIN',
         'unlock' => 'Sblocca',
-        'invalid_password' => 'Password errata per questo album. Riprova.',
+        'invalid_password' => 'PIN errato per questo album. Riprova.',
     ],
     'gallery_unlock' => [
         'password_required' => 'Questa galleria è protetta da password.',

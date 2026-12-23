@@ -263,11 +263,11 @@ return [
         'merged' => 'アルバムを %s に統合しました！',
     ],
     'unlock' => [
-        'password_required' => 'このアルバムはパスワードで保護されています。このアルバムの写真を表示するには、以下にパスワードを入力してください：',
-        'password_required_named' => 'アルバム「:title」はパスワードで保護されています。このアルバムの写真を表示するには、以下にパスワードを入力してください：',
-        'password' => 'パスワード',
+        'password_required' => 'このアルバムは PIN で保護されています。このアルバムの写真を表示するには、以下に PIN を入力してください：',
+        'password_required_named' => 'アルバム「:title」は PIN で保護されています。このアルバムの写真を表示するには、以下に PIN を入力してください：',
+        'password' => 'PIN',
         'unlock' => 'ロック解除',
-        'invalid_password' => 'このアルバムのパスワードが正しくありません。もう一度お試しください。',
+        'invalid_password' => 'このアルバムの PIN が正しくありません。もう一度お試しください。',
     ],
     'gallery_unlock' => [
         'password_required' => 'このギャラリーはパスワードで保護されています。',

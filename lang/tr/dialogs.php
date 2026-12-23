@@ -265,11 +265,11 @@ return [
         'merged' => 'Albüm(ler) birleştirildi: %s!',
     ],
     'unlock' => [
-        'password_required' => 'Bu albüm parola ile korunuyor. Bu albümün fotoğraflarını görüntülemek için parolayı aşağıya girin:',
-        'password_required_named' => '“:title” albümü parola ile korunuyor. Bu albümün fotoğraflarını görüntülemek için parolayı aşağıya girin:',
-        'password' => 'Parola',
+        'password_required' => 'Bu albüm PIN ile korunuyor. Bu albümün fotoğraflarını görüntülemek için PIN kodunu aşağıya girin:',
+        'password_required_named' => '“:title” albümü PIN ile korunuyor. Bu albümün fotoğraflarını görüntülemek için PIN kodunu aşağıya girin:',
+        'password' => 'PIN',
         'unlock' => 'Kilidi Aç',
-        'invalid_password' => 'Bu albüm için parola yanlış. Lütfen tekrar deneyin.',
+        'invalid_password' => 'Bu albüm için PIN yanlış. Lütfen tekrar deneyin.',
     ],
     'gallery_unlock' => [
         'password_required' => 'Bu galeri parola ile korunuyor.',

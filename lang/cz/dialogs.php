@@ -264,11 +264,11 @@ return [
         'merged' => 'Alba jsou sloučena do %s!',
     ],
     'unlock' => [
-        'password_required' => 'Toto album je chráněné heslem. Xsdejte heslo, pokud si chcete album prohlédnout:',
-        'password_required_named' => 'Album „:title“ je chráněno heslem. Pro zobrazení fotografií tohoto alba zadejte heslo níže:',
-        'password' => 'Heslo',
+        'password_required' => 'Toto album je chráněné PIN kódem. Zadejte PIN kód, pokud si chcete album prohlédnout:',
+        'password_required_named' => 'Album „:title“ je chráněno PIN kódem. Pro zobrazení fotografií tohoto alba zadejte PIN kód níže:',
+        'password' => 'PIN kód',
         'unlock' => 'Odemknout',
-        'invalid_password' => 'Nesprávné heslo k tomuto albu. Zkuste to prosím znovu.',
+        'invalid_password' => 'Nesprávný PIN kód k tomuto albu. Zkuste to prosím znovu.',
     ],
     'gallery_unlock' => [
         'password_required' => 'Tato galerie je chráněna heslem.',

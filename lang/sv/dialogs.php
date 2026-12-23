@@ -263,11 +263,11 @@ return [
         'merged' => 'Album sammanslagna med %s!',
     ],
     'unlock' => [
-        'password_required' => 'Det här albumet är lösenordsskyddat. Ange lösenordet nedan för att visa albumets foton:',
-        'password_required_named' => 'Albumet ”:title” är lösenordsskyddat. Ange lösenordet nedan för att visa albumets foton:',
-        'password' => 'Lösenord',
+        'password_required' => 'Det här albumet är skyddat med en PIN-kod. Ange PIN-koden nedan för att visa albumets foton:',
+        'password_required_named' => 'Albumet ”:title” är skyddat med en PIN-kod. Ange PIN-koden nedan för att visa albumets foton:',
+        'password' => 'PIN-kod',
         'unlock' => 'Lås upp',
-        'invalid_password' => 'Fel lösenord för det här albumet. Försök igen.',
+        'invalid_password' => 'Fel PIN-kod för det här albumet. Försök igen.',
     ],
     'gallery_unlock' => [
         'password_required' => 'Det här galleriet är lösenordsskyddat.',

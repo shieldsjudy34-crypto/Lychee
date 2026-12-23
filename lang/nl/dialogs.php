@@ -264,11 +264,11 @@ return [
         'merged' => 'Album(s) samengevoegd naar %s!',
     ],
     'unlock' => [
-        'password_required' => 'Dit album is beschermd met een wachtwoord. Voer het wachtwoord hieronder in om de foto’s van dit album te bekijken:',
-        'password_required_named' => 'Het album “:title” is beschermd met een wachtwoord. Voer het wachtwoord hieronder in om de foto’s van dit album te bekijken:',
-        'password' => 'Wachtwoord',
+        'password_required' => 'Dit album is beschermd met een pincode. Voer de pincode hieronder in om de foto’s van dit album te bekijken:',
+        'password_required_named' => 'Het album “:title” is beschermd met een pincode. Voer de pincode hieronder in om de foto’s van dit album te bekijken:',
+        'password' => 'Pincode',
         'unlock' => 'Ontgrendelen',
-        'invalid_password' => 'Onjuist wachtwoord voor dit album. Probeer het opnieuw.',
+        'invalid_password' => 'Onjuiste pincode voor dit album. Probeer het opnieuw.',
     ],
     'gallery_unlock' => [
         'password_required' => 'Deze galerij is beschermd met een wachtwoord.',

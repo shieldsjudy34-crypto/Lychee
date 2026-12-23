@@ -265,11 +265,11 @@ return [
         'merged' => 'Album(s) fusionné(s) dans %s !',
     ],
     'unlock' => [
-        'password_required' => 'Cet album est protégé par un mot de passe. Entrez-le ci-dessous pour voir les photos :',
-        'password_required_named' => 'L’album « :title » est protégé par un mot de passe. Saisissez le mot de passe ci-dessous pour voir les photos de cet album :',
-        'password' => 'Mot de passe',
+        'password_required' => 'Cet album est protégé par un code PIN. Entrez-le ci-dessous pour voir les photos :',
+        'password_required_named' => 'L’album « :title » est protégé par un code PIN. Saisissez le code PIN ci-dessous pour voir les photos de cet album :',
+        'password' => 'Code PIN',
         'unlock' => 'Déverrouiller',
-        'invalid_password' => 'Mot de passe incorrect pour cet album. Veuillez réessayer.',
+        'invalid_password' => 'Code PIN incorrect pour cet album. Veuillez réessayer.',
     ],
     'gallery_unlock' => [
         'password_required' => 'Cette galerie est protégée par un mot de passe.',

@@ -265,11 +265,11 @@ return [
 		'merged' => 'Album berhasil digabungkan ke %s!',
 	],
 	'unlock' => [
-		'password_required' => 'Album ini dilindungi oleh kata sandi. Masukkan kata sandi di bawah ini untuk melihat foto-foto dari album ini:',
-		'password_required_named' => 'Album ":title" dilindungi oleh kata sandi. Masukkan kata sandi di bawah ini untuk melihat foto-foto dari album ini:',
-		'password' => 'Kata Sandi',
+		'password_required' => 'Album ini dilindungi oleh kode PIN. Masukkan kode PIN di bawah ini untuk melihat foto-foto dari album ini:',
+		'password_required_named' => 'Album ":title" dilindungi oleh kode PIN. Masukkan kode PIN di bawah ini untuk melihat foto-foto dari album ini:',
+		'password' => 'Kode PIN',
 		'unlock' => 'Buka Kunci',
-		'invalid_password' => 'Kata sandi salah untuk album ini. Silakan coba lagi.',
+		'invalid_password' => 'Kode PIN salah untuk album ini. Silakan coba lagi.',
 	],
 	'gallery_unlock' => [
 		'password_required' => 'Galeri ini dilindungi oleh kata sandi.',
