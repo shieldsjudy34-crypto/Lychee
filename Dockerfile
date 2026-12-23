@@ -248,7 +248,7 @@ RUN apt-get update \
     pcntl \
     exif \
     intl \
-    redis \
+    redis-6.3.0 \
 	&& apt-get clean -qy \
     && rm -rf /var/lib/apt/lists/*
 
