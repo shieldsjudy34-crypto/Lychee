@@ -1,0 +1,25 @@
+# Fast test build for the PIN fork (Feature 136).
+#
+# The repository Dockerfile compiles ImageMagick and several PHP extensions from
+# source, which takes well over an hour on a 1 vCPU box. This recipe reuses the
+# published upstream image (vendor, PHP extensions, ImageMagick, ExifTool) and
+# rebuilds only what the fork changes: the application code and the front-end
+# assets. It is what the VPS verification used.
+#
+#   docker build -f Dockerfile.test -t lychee-pin:local .
+#
+# Use the repository Dockerfile (deploy/docker-compose.yml) for a real deploy.
+FROM node:26-alpine AS node
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit
+COPY resources/ ./resources/
+COPY public/ ./public/
+COPY lang/ ./lang/
+COPY vite.config.ts vite.embed.config.ts tsconfig.json ./
+RUN npm run build
+
+FROM ghcr.io/lycheeorg/lychee:latest
+COPY --chown=www-data:www-data . /app
+COPY --from=node --chown=www-data:www-data /app/public/build ./public/build
+COPY --from=node --chown=www-data:www-data /app/public/embed ./public/embed
