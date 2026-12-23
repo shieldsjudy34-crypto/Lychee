@@ -19,7 +19,9 @@
 namespace Tests\Feature_v2\Album;
 
 use App\Actions\AccessCode\GenerateCodes;
+use App\Actions\AccessCode\LockAlbum;
 use App\Constants\AlbumAccessCodeConstants as AACC;
+use App\Factories\AlbumFactory;
 use App\Models\AccessPermission;
 use App\Models\Album;
 use App\Models\AlbumAccessCode;
@@ -65,10 +67,11 @@ class AccessCodeAdminTest extends BaseApiWithDataTest
 
 	public function testAlbumIsGatedOnceCodesExist(): void
 	{
-		$this->actingAs($this->userMayUpload1)->postJson('AccessCode::create', [
-			'album_id' => $this->pin_album->id,
-			'count' => 1,
-		])->assertOk();
+		// Created without acting as anybody: `actingAs` would persist into the
+		// request below and the owner always reaches their own album.
+		$album = resolve(AlbumFactory::class)->findBaseAlbumOrFail($this->pin_album->id);
+		resolve(LockAlbum::class)->do($album);
+		resolve(GenerateCodes::class)->do($this->pin_album->id, 1);
 
 		// A guest can no longer browse the album without a PIN.
 		$response = $this->getJsonWithData('Album::head', ['album_id' => $this->pin_album->id]);
