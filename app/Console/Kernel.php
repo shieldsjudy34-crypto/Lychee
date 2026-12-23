@@ -41,5 +41,6 @@ class Kernel extends ConsoleKernel
 		$this->load(__DIR__ . '/Commands/Legacy');
 		$this->load(__DIR__ . '/Commands/UserManagment');
 		$this->load(__DIR__ . '/Commands/ImageProcessing');
+		$this->load(__DIR__ . '/Commands/AccessCodes');
 	}
 }

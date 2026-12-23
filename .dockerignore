@@ -58,6 +58,9 @@ npm-debug.log
 # Mapping for database and config used by docker compose
 lychee/*
 
+# Deployment runbook and its secrets: host-side only, never baked into the image
+deploy/
+
 # Python
 ai-vision-service/*
 

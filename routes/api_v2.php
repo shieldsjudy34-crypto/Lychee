@@ -131,6 +131,22 @@ Route::get('/Sharing::all', [Gallery\SharingController::class, 'listAll']);
 Route::get('/Sharing::albums', [Gallery\SharingController::class, 'listAlbums']);
 
 /**
+ * ACCESS CODES (Feature 136).
+ * Per-person PINs for one album; only the album owner (or an admin) may
+ * manage them.
+ */
+Route::get('/AccessCode::list', [Gallery\AlbumAccessCodeController::class, 'list']);
+Route::post('/AccessCode::create', [Gallery\AlbumAccessCodeController::class, 'create'])->middleware(['throttle:30,1']);
+Route::post('/AccessCode::revoke', [Gallery\AlbumAccessCodeController::class, 'revoke']);
+Route::post('/AccessCode::delete', [Gallery\AlbumAccessCodeController::class, 'delete']);
+Route::get('/AccessCode::export', [Gallery\AlbumAccessCodeController::class, 'export'])
+	->withoutMiddleware(['content_type:json', 'accept_content_type:json'])
+	->middleware(['accept_content_type:any']);
+Route::post('/AccessCode::import', [Gallery\AlbumAccessCodeController::class, 'import'])
+	->withoutMiddleware(['content_type:json'])
+	->middleware(['content_type:multipart']);
+
+/**
  * IMPORT.
  */
 Route::post('/Import', Admin\ImportFromServerController::class);

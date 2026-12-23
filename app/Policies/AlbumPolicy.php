@@ -20,6 +20,7 @@ use App\Exceptions\ConfigurationKeyMissingException;
 use App\Exceptions\Internal\QueryBuilderException;
 use App\Models\AccessPermission;
 use App\Models\Album;
+use App\Models\AlbumAccessCode;
 use App\Models\BaseAlbumImpl;
 use App\Models\Extensions\BaseAlbum;
 use App\Models\Photo;
@@ -35,6 +36,17 @@ use LycheeVerify\Contract\VerifyInterface;
 class AlbumPolicy extends BasePolicy
 {
 	public const UNLOCKED_ALBUMS_SESSION_KEY = 'unlocked_albums';
+
+	/**
+	 * Feature 136: which access code unlocked which album, keyed by album id.
+	 *
+	 * An album unlocked by a legacy password has no entry here and keeps the
+	 * session-only behaviour.
+	 */
+	public const UNLOCKED_ALBUM_CODES_SESSION_KEY = 'unlocked_album_code_ids';
+
+	/** How often the last activity of a code is written back, in minutes. */
+	private const LAST_SEEN_THROTTLE_MINUTES = 5;
 
 	public const IS_OWNER = 'isOwner';
 	public const CAN_SEE = 'canSee';
@@ -800,18 +812,74 @@ class AlbumPolicy extends BasePolicy
 
 	/**
 	 * Pushes an album onto the stack of unlocked albums.
+	 *
+	 * Feature 136: when the album was unlocked by an access code, the id of
+	 * that code is remembered as well, so that {@see self::isUnlocked()} can
+	 * re-check on every request whether the code is still valid.
 	 */
-	public function unlock(BaseAlbum|BaseAlbumImpl $album): void
+	public function unlock(BaseAlbum|BaseAlbumImpl $album, ?int $code_id = null): void
 	{
 		Session::push(self::UNLOCKED_ALBUMS_SESSION_KEY, $album->id);
+
+		if ($code_id !== null) {
+			$codes = Session::get(self::UNLOCKED_ALBUM_CODES_SESSION_KEY, []);
+			$codes = is_array($codes) ? $codes : [];
+			$codes[$album->id] = $code_id;
+			Session::put(self::UNLOCKED_ALBUM_CODES_SESSION_KEY, $codes);
+		}
 	}
 
 	/**
 	 * Check whether the given album has previously been unlocked.
+	 *
+	 * An album unlocked by an access code stays unlocked only while that code
+	 * is neither revoked nor expired, so that revoking a person takes effect on
+	 * their next request and not on their next unlock. An album unlocked by a
+	 * legacy password keeps the session-only behaviour.
 	 */
 	public function isUnlocked(BaseAlbum|BaseAlbumImpl $album): bool
 	{
-		return in_array($album->id, self::getUnlockedAlbumIDs(), true);
+		if (!in_array($album->id, self::getUnlockedAlbumIDs(), true)) {
+			return false;
+		}
+
+		$code_id = $this->getUnlockedCodeId($album->id);
+		if ($code_id === null) {
+			return true;
+		}
+
+		return $this->isCodeStillValid($code_id);
+	}
+
+	/**
+	 * The id of the access code that unlocked the given album, if any.
+	 */
+	private function getUnlockedCodeId(string $album_id): ?int
+	{
+		$codes = Session::get(self::UNLOCKED_ALBUM_CODES_SESSION_KEY, []);
+		if (!is_array($codes)) {
+			return null;
+		}
+
+		$code_id = $codes[$album_id] ?? null;
+
+		return is_int($code_id) ? $code_id : null;
+	}
+
+	/**
+	 * Whether the given access code still opens its album.
+	 */
+	private function isCodeStillValid(int $code_id): bool
+	{
+		$code = AlbumAccessCode::query()->find($code_id);
+
+		if ($code === null || !$code->isActive()) {
+			return false;
+		}
+
+		$code->touchLastSeen(self::LAST_SEEN_THROTTLE_MINUTES);
+
+		return true;
 	}
 
 	/**
