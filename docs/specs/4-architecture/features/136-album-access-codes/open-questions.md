@@ -134,3 +134,9 @@ they name still describe the intended behaviour and were written against them.
 - **Q-136-05 → Option A, simplified.** The importer reads the first CSV column as the
   label and creates one code per row. Expiry is a single `--expires` / `expires_at`
   value for the whole import rather than a per-row column.
+- **D14 (URL parameter path) → dedicated middleware.** The spec proposes an
+  `allow_access_codes` flag on `Unlock::do()`. What shipped is a separate
+  `App\Http\Middleware\UnlockWithAccessCode` that runs before `UnlockWithPassword` on
+  the album page routes: it opens `?code=` links, and on an album that carries codes
+  it drops a `?password=` parameter before the legacy middleware sees it.
+  `UnlockWithPassword` itself is untouched, so its upstream unit test stays green.

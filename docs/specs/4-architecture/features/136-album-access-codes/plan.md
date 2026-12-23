@@ -210,7 +210,7 @@ _Not yet run._ Run [analysis-gate-checklist.md](../../../5-operations/analysis-g
 
 ## Follow-ups / Backlog
 
-- **Link tokens (`?code=<long token>`)** — implemented on 2026-12-22: `album_access_codes.link_token_lookup`, `VerifyLinkToken`, the `?code=` branch of `UnlockWithPassword`, `--links` on the CLI and `with_links` on the API.
+- **Link tokens (`?code=<long token>`)** — implemented on 2026-12-22: `album_access_codes.link_token_lookup`, `VerifyLinkToken`, the dedicated `UnlockWithAccessCode` middleware on the album page routes, `--links` on the CLI and `with_links` on the API.
 - **Admin UI panel** — implemented on 2026-12-22 for the v7 front end (`resources/js/v7/components/forms/album/AccessCodes.vue`, mounted in the album visibility card, QR through the existing `QrCodeLink`). The v8 tree has no panel yet.
 - **Sub-album semantics** — Q-136-01; whichever option is chosen may extend FR-136-07/08 or add an album-tree check.
 - **`APP_KEY` rotation** — document that rotating `APP_KEY` invalidates all existing PINs (NFR-136-07, D15); a future improvement could key `code_lookup` with a dedicated config value so sessions/cookies and code lookups rotate independently.
